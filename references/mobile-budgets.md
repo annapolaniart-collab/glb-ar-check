@@ -14,3 +14,5 @@ Inspect cleanup, scale and pivot, normals, UVs, baked materials, color attribute
 - [glTF 2.0 specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html)
 - [Khronos glTF Validator](https://github.com/KhronosGroup/glTF-Validator)
 - [Validator Node package](https://www.npmjs.com/package/gltf-validator)
+- [glTF Transform CLI](https://gltf-transform.dev/cli)
+- [Local optimization and comparison workflow](optimization-workflow.md)
