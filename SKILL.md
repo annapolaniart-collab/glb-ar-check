@@ -16,6 +16,12 @@ description: Check GLB files locally before mobile WebAR or gallery delivery. Us
 4. Review the complete report. Separate format errors from budget warnings and unknown target-platform compatibility. Distinguish accessor vertices from rendered instances, triangles from vertices, mesh nodes from scene objects, and primitive counts from measured draw calls.
 5. In a local viewer inspect orientation, scale/pivot, normals, transparency, materials, animation and visible clipping. A list of channels does not establish smooth animation. Do not infer Blender export settings or artistic value from the inventory.
 
+## Compare an authorized optimized copy
+- Follow [the glTF Transform workflow](references/optimization-workflow.md). First inventory and validate the exact source, preserving its original SHA-256. Install the official CLI in a separate workspace only when authorized; record the actual versions. Never invoke network-resource loading.
+- For a self-contained, supported GLB, use `gltf-transform inspect` to identify likely bottlenecks. Do not pipe every asset through generic `optimize`. Choose a specific, approved optimization based on the observed bottleneck; operate only on a fresh output copy. Do not downscale hero details or change the rig, materials, alpha, scale/pivot or animation automatically.
+- Run `node scripts/compare_glb.cjs BEFORE.glb AFTER.glb NEW-report.json [absolute-validator-path]`. Compare the original hash with the pre-optimization report, both inventories and validator results, size/geometry/texture/animation deltas, and added/removed extensions. A successful command is not acceptance of visual changes. If either input has unresolved external resources or unknown textures, report the comparison limitations.
+- Check both versions at identical angles, lighting and scale/pivot in a local viewer; inspect materials, normal maps, transparency and details. Play every full animation and interactive action, then test the target AR runtime on a real phone. Mark untested items as unverified, and keep the original version available for rollback. Never auto-publish.
+
 ## Runtime QA
 - Verify the exact authorized test scene and file revision. Preserve a working production scene; experiment only in a duplicate with permission. Record initial settings and URL privately. Confirm capabilities in the actual interface or current official platform documentation.
 - Compare source and runtime at the same angle: framing, color, proportions, texture detail, normals, transparency, scale/pivot; test each animation for a full cycle and interactive actions. Record actual device, browser, date and test mode.
@@ -25,5 +31,5 @@ description: Check GLB files locally before mobile WebAR or gallery delivery. Us
 ## Report
 - File, date, hash and tool versions; source integrity.
 - Status: format errors; format validated but runtime not tested; or inventory only.
-- Inventory of size/budget, vertices with counting method, triangles, mesh nodes, materials, texture dimensions, animations, skins, morphs and extensions.
+- Inventory of size/budget, vertices with counting method, triangles, mesh nodes, materials, texture dimensions, animations, skins, morphs and extensions. When compared, include before/after values and deltas, integrity, changed extensions and any limitations.
 - Up to three priorities with expected effects, visual risks and outstanding tests. Separate observed facts from estimates. Attach JSON on request.
